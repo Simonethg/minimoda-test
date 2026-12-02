@@ -1,0 +1,2409 @@
+{
+  "info": {
+    "_postman_id": "cee1e804-5288-452d-bd5b-ce96e3753f97",
+    "name": "MiniModa API",
+    "description": "API de práctica de la tienda MiniModa para el curso TestingAI (AcademiaQA). Datos ficticios, todo en memoria. Las tarjetas son de prueba: 4111111111111111 aprueba y 4000000000000002 se rechaza. Para volver al estado inicial, `POST /reset`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56663798",
+    "_collection_link": "https://go.postman.co/collection/56663798-cee1e804-5288-452d-bd5b-ce96e3753f97?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "Estado de la API",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "La API está en marcha.",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"estado\": \"ok\",\n  \"modo\": \"con-defectos\",\n  \"version\": \"1.0.0\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reset",
+      "item": [
+        {
+          "name": "Vuelve los datos al estado inicial",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reset"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Datos reiniciados. Sin cuerpo.",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reset",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reset"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "productos",
+      "item": [
+        {
+          "name": "buscar",
+          "item": [
+            {
+              "name": "Busca productos por texto",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"La respuesta tiene estado 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"La respuesta contiene una lista de productos\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.productos).to.be.an(\"array\");\r\n});\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/productos/buscar?q=remera",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productos",
+                    "buscar"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "remera",
+                      "description": "Texto a buscar, al menos 2 caracteres."
+                    }
+                  ]
+                },
+                "description": "Busca en nombre, categoría y color. Objetivo de tiempo de respuesta acordado con el equipo: p95 menor a 300 ms con la carga esperada (20 usuarios a la vez)."
+              },
+              "response": [
+                {
+                  "name": "Resultado de la búsqueda.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/buscar?q=string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        "buscar"
+                      ],
+                      "query": [
+                        {
+                          "description": "Texto a buscar, al menos 2 caracteres.",
+                          "key": "q",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"q\": \"string\",\n  \"total\": 6055,\n  \"productos\": [\n    {\n      \"id\": 4,\n      \"nombre\": \"Remera Dino Aventurero\",\n      \"categoria\": \"Niño (3-8)\",\n      \"color\": \"Verde\",\n      \"precio\": 6342.281706938522,\n      \"talla\": \"6\",\n      \"stock\": 1142\n    },\n    {\n      \"id\": 4,\n      \"nombre\": \"Remera Dino Aventurero\",\n      \"categoria\": \"Niño (3-8)\",\n      \"color\": \"Verde\",\n      \"precio\": 1343.901348252724,\n      \"talla\": \"6\",\n      \"stock\": 8751\n    }\n  ]\n}"
+                },
+                {
+                  "name": "Falta q o tiene menos de 2 caracteres.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/buscar?q=string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        "buscar"
+                      ],
+                      "query": [
+                        {
+                          "description": "Texto a buscar, al menos 2 caracteres.",
+                          "key": "q",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "CP-02 y 06",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// CP-02: Búsqueda con menos de 2 caracteres\r\n// Contrato: paths./productos/buscar.get.responses.400\r\n\r\npm.test(\"La búsqueda con menos de 2 caracteres devuelve HTTP 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\n// CP-06: Estructura de la respuesta de error\r\n// Contrato: components.schemas.Error\r\n\r\npm.test(\"La respuesta de error contiene el esquema Error\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.all.keys(\"codigo\", \"mensaje\", \"detalles\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/productos/buscar?q=x",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productos",
+                    "buscar"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "x",
+                      "description": "Texto a buscar, al menos 2 caracteres."
+                    }
+                  ]
+                },
+                "description": "Busca en nombre, categoría y color. Objetivo de tiempo de respuesta acordado con el equipo: p95 menor a 300 ms con la carga esperada (20 usuarios a la vez)."
+              },
+              "response": [
+                {
+                  "name": "Resultado de la búsqueda.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/buscar?q=string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        "buscar"
+                      ],
+                      "query": [
+                        {
+                          "description": "Texto a buscar, al menos 2 caracteres.",
+                          "key": "q",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"q\": \"string\",\n  \"total\": 6055,\n  \"productos\": [\n    {\n      \"id\": 4,\n      \"nombre\": \"Remera Dino Aventurero\",\n      \"categoria\": \"Niño (3-8)\",\n      \"color\": \"Verde\",\n      \"precio\": 6342.281706938522,\n      \"talla\": \"6\",\n      \"stock\": 1142\n    },\n    {\n      \"id\": 4,\n      \"nombre\": \"Remera Dino Aventurero\",\n      \"categoria\": \"Niño (3-8)\",\n      \"color\": \"Verde\",\n      \"precio\": 1343.901348252724,\n      \"talla\": \"6\",\n      \"stock\": 8751\n    }\n  ]\n}"
+                },
+                {
+                  "name": "Falta q o tiene menos de 2 caracteres.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/buscar?q=string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        "buscar"
+                      ],
+                      "query": [
+                        {
+                          "description": "Texto a buscar, al menos 2 caracteres.",
+                          "key": "q",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "CP-03 - Búsqueda con valor mínimo",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"La respuesta tiene estado 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"La respuesta contiene una lista de productos\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.productos).to.be.an(\"array\");\r\n});\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/productos/buscar?q=re",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productos",
+                    "buscar"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "re",
+                      "description": "Texto a buscar, al menos 2 caracteres."
+                    }
+                  ]
+                },
+                "description": "Busca en nombre, categoría y color. Objetivo de tiempo de respuesta acordado con el equipo: p95 menor a 300 ms con la carga esperada (20 usuarios a la vez)."
+              },
+              "response": [
+                {
+                  "name": "Resultado de la búsqueda.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/buscar?q=string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        "buscar"
+                      ],
+                      "query": [
+                        {
+                          "description": "Texto a buscar, al menos 2 caracteres.",
+                          "key": "q",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"q\": \"string\",\n  \"total\": 6055,\n  \"productos\": [\n    {\n      \"id\": 4,\n      \"nombre\": \"Remera Dino Aventurero\",\n      \"categoria\": \"Niño (3-8)\",\n      \"color\": \"Verde\",\n      \"precio\": 6342.281706938522,\n      \"talla\": \"6\",\n      \"stock\": 1142\n    },\n    {\n      \"id\": 4,\n      \"nombre\": \"Remera Dino Aventurero\",\n      \"categoria\": \"Niño (3-8)\",\n      \"color\": \"Verde\",\n      \"precio\": 1343.901348252724,\n      \"talla\": \"6\",\n      \"stock\": 8751\n    }\n  ]\n}"
+                },
+                {
+                  "name": "Falta q o tiene menos de 2 caracteres.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/buscar?q=string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        "buscar"
+                      ],
+                      "query": [
+                        {
+                          "description": "Texto a buscar, al menos 2 caracteres.",
+                          "key": "q",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "Obtiene un producto",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"El producto existente devuelve HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"La respuesta contiene un producto\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.producto).to.be.an(\"object\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/productos/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productos",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "4"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "El producto existe.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "1932"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"producto\": {\n    \"id\": 4,\n    \"nombre\": \"Remera Dino Aventurero\",\n    \"categoria\": \"Niño (3-8)\",\n    \"color\": \"Verde\",\n    \"precio\": 818.2925852648237,\n    \"talla\": \"6\",\n    \"stock\": 62\n  }\n}"
+                },
+                {
+                  "name": "El id no es un entero positivo.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "1932"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                },
+                {
+                  "name": "No existe un producto con ese id.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/productos/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "productos",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "1932"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "No existe un producto con ese id.",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"El producto inexistente devuelve HTTP 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\npm.test(\"La respuesta de error contiene el esquema Error\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.all.keys(\"codigo\", \"mensaje\", \"detalles\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/productos/9999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productos",
+                    "9999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ID no positivo - caso negativo",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"El producto inexistente devuelve HTTP 404\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"La respuesta de error contiene el esquema Error\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.all.keys(\"codigo\", \"mensaje\", \"detalles\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/productos/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productos",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Lista productos con filtros y paginado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos?edad=string&color=string&max=4037.9795147116683&pagina=1&limite=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ],
+              "query": [
+                {
+                  "description": "Comienzo de la categoría de edad, por ejemplo `Bebé` o `Niño`.",
+                  "key": "edad",
+                  "value": "string"
+                },
+                {
+                  "description": "Color exacto, sin distinguir mayúsculas.",
+                  "key": "color",
+                  "value": "string"
+                },
+                {
+                  "description": "Precio máximo, inclusive: devuelve los productos con precio menor o igual a `max`.",
+                  "key": "max",
+                  "value": "4037.9795147116683"
+                },
+                {
+                  "description": "Número de página, desde 1.",
+                  "key": "pagina",
+                  "value": "1"
+                },
+                {
+                  "description": "Cantidad de elementos por página.",
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Página de productos.",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/productos?edad=string&color=string&max=4037.9795147116683&pagina=1&limite=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productos"
+                  ],
+                  "query": [
+                    {
+                      "description": "Comienzo de la categoría de edad, por ejemplo `Bebé` o `Niño`.",
+                      "key": "edad",
+                      "value": "string"
+                    },
+                    {
+                      "description": "Color exacto, sin distinguir mayúsculas.",
+                      "key": "color",
+                      "value": "string"
+                    },
+                    {
+                      "description": "Precio máximo, inclusive: devuelve los productos con precio menor o igual a `max`.",
+                      "key": "max",
+                      "value": "4037.9795147116683"
+                    },
+                    {
+                      "description": "Número de página, desde 1.",
+                      "key": "pagina",
+                      "value": "1"
+                    },
+                    {
+                      "description": "Cantidad de elementos por página.",
+                      "key": "limite",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"pagina\": 3987,\n  \"limite\": 3028,\n  \"total\": 7927,\n  \"productos\": [\n    {\n      \"id\": 4,\n      \"nombre\": \"Remera Dino Aventurero\",\n      \"categoria\": \"Niño (3-8)\",\n      \"color\": \"Verde\",\n      \"precio\": 9046.374909660733,\n      \"talla\": \"6\",\n      \"stock\": 8449\n    },\n    {\n      \"id\": 4,\n      \"nombre\": \"Remera Dino Aventurero\",\n      \"categoria\": \"Niño (3-8)\",\n      \"color\": \"Verde\",\n      \"precio\": 7576.043187535582,\n      \"talla\": \"6\",\n      \"stock\": 4953\n    }\n  ]\n}"
+            },
+            {
+              "name": "Algún parámetro no es válido.",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/productos?edad=string&color=string&max=4037.9795147116683&pagina=1&limite=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productos"
+                  ],
+                  "query": [
+                    {
+                      "description": "Comienzo de la categoría de edad, por ejemplo `Bebé` o `Niño`.",
+                      "key": "edad",
+                      "value": "string"
+                    },
+                    {
+                      "description": "Color exacto, sin distinguir mayúsculas.",
+                      "key": "color",
+                      "value": "string"
+                    },
+                    {
+                      "description": "Precio máximo, inclusive: devuelve los productos con precio menor o igual a `max`.",
+                      "key": "max",
+                      "value": "4037.9795147116683"
+                    },
+                    {
+                      "description": "Número de página, desde 1.",
+                      "key": "pagina",
+                      "value": "1"
+                    },
+                    {
+                      "description": "Cantidad de elementos por página.",
+                      "key": "limite",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "carritos",
+      "item": [
+        {
+          "name": "Flujo carrito",
+          "item": [
+            {
+              "name": "Crea un carrito vacío",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"carritoId\", pm.response.json().id);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/carritos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carritos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agrega un producto al carrito",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"Agregar producto devuelve HTTP 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\nconst body = pm.response.json();\r\n\r\npm.test(\"La respuesta contiene el ID del carrito\", function () {\r\n    pm.expect(body.id).to.eql(\r\n        pm.collectionVariables.get(\"carritoId\")\r\n    );\r\n});\r\n\r\npm.test(\"La respuesta contiene una lista de productos\", function () {\r\n    pm.expect(body.items).to.be.an(\"array\");\r\n});\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"productoId\": 3,\n  \"cantidad\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/carritos/:carritoId/items",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carritos",
+                    ":carritoId",
+                    "items"
+                  ],
+                  "variable": [
+                    {
+                      "key": "carritoId",
+                      "value": "{{carritoId}}"
+                    }
+                  ]
+                },
+                "description": "Si el producto ya está en el carrito, suma la cantidad."
+              },
+              "response": [
+                {
+                  "name": "Item agregado. Devuelve el carrito completo.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/carritos/:carritoId/items",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carritos",
+                        ":carritoId",
+                        "items"
+                      ],
+                      "variable": [
+                        {
+                          "key": "carritoId",
+                          "value": "c-1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": \"c-1\",\n  \"estado\": \"abierto\",\n  \"items\": [\n    {\n      \"productoId\": 2309,\n      \"nombre\": \"string\",\n      \"precioUnitario\": 7147.909168764996,\n      \"cantidad\": 5432,\n      \"subtotal\": 9756.587000835456\n    },\n    {\n      \"productoId\": 7397,\n      \"nombre\": \"string\",\n      \"precioUnitario\": 4385.441020918655,\n      \"cantidad\": 4489,\n      \"subtotal\": 2062.1345217621756\n    }\n  ],\n  \"subtotal\": 1569.295709100893\n}"
+                },
+                {
+                  "name": "Cuerpo inválido: productoId o cantidad fuera de regla.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/carritos/:carritoId/items",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carritos",
+                        ":carritoId",
+                        "items"
+                      ],
+                      "variable": [
+                        {
+                          "key": "carritoId",
+                          "value": "c-1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                },
+                {
+                  "name": "No existe el carrito o el producto.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/carritos/:carritoId/items",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carritos",
+                        ":carritoId",
+                        "items"
+                      ],
+                      "variable": [
+                        {
+                          "key": "carritoId",
+                          "value": "c-1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                },
+                {
+                  "name": "El carrito está cerrado o no hay stock suficiente.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/carritos/:carritoId/items",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carritos",
+                        ":carritoId",
+                        "items"
+                      ],
+                      "variable": [
+                        {
+                          "key": "carritoId",
+                          "value": "c-1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Obtiene un carrito",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();\r\n\r\npm.test(\"El carrito responde con HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"El carrito tiene un ID\", function () {\r\n    pm.expect(body.id).to.eql(pm.collectionVariables.get(\"carritoId\"));\r\n});\r\n\r\npm.test(\"El carrito contiene una lista de productos\", function () {\r\n    pm.expect(body.items).to.be.an(\"array\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/carritos/{{carritoId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "carritos",
+                    "{{carritoId}}"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "El carrito.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carritos/:carritoId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carritos",
+                        ":carritoId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "carritoId",
+                          "value": "c-1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": \"c-1\",\n  \"estado\": \"abierto\",\n  \"items\": [\n    {\n      \"productoId\": 2309,\n      \"nombre\": \"string\",\n      \"precioUnitario\": 7147.909168764996,\n      \"cantidad\": 5432,\n      \"subtotal\": 9756.587000835456\n    },\n    {\n      \"productoId\": 7397,\n      \"nombre\": \"string\",\n      \"precioUnitario\": 4385.441020918655,\n      \"cantidad\": 4489,\n      \"subtotal\": 2062.1345217621756\n    }\n  ],\n  \"subtotal\": 1569.295709100893\n}"
+                },
+                {
+                  "name": "No existe el carrito.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/carritos/:carritoId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "carritos",
+                        ":carritoId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "carritoId",
+                          "value": "c-1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "{carritoId}",
+          "item": [
+            {
+              "name": "items",
+              "item": [
+                {
+                  "name": "{productoId}",
+                  "item": [
+                    {
+                      "name": "Cambia la cantidad de un item",
+                      "request": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"cantidad\": 3\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "carritos",
+                            ":carritoId",
+                            "items",
+                            ":productoId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "carritoId",
+                              "value": "c-1"
+                            },
+                            {
+                              "key": "productoId",
+                              "value": "4"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "Cantidad cambiada. Devuelve el carrito completo.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"cantidad\": 3\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "carritos",
+                                ":carritoId",
+                                "items",
+                                ":productoId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "carritoId",
+                                  "value": "c-1"
+                                },
+                                {
+                                  "key": "productoId",
+                                  "value": "4"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": \"c-1\",\n  \"estado\": \"abierto\",\n  \"items\": [\n    {\n      \"productoId\": 2309,\n      \"nombre\": \"string\",\n      \"precioUnitario\": 7147.909168764996,\n      \"cantidad\": 5432,\n      \"subtotal\": 9756.587000835456\n    },\n    {\n      \"productoId\": 7397,\n      \"nombre\": \"string\",\n      \"precioUnitario\": 4385.441020918655,\n      \"cantidad\": 4489,\n      \"subtotal\": 2062.1345217621756\n    }\n  ],\n  \"subtotal\": 1569.295709100893\n}"
+                        },
+                        {
+                          "name": "Falta cantidad o no es un entero mayor o igual a 1.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"cantidad\": 3\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "carritos",
+                                ":carritoId",
+                                "items",
+                                ":productoId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "carritoId",
+                                  "value": "c-1"
+                                },
+                                {
+                                  "key": "productoId",
+                                  "value": "4"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Bad Request",
+                          "code": 400,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                        },
+                        {
+                          "name": "No existe el carrito o el producto no está en el carrito.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"cantidad\": 3\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "carritos",
+                                ":carritoId",
+                                "items",
+                                ":productoId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "carritoId",
+                                  "value": "c-1"
+                                },
+                                {
+                                  "key": "productoId",
+                                  "value": "4"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Not Found",
+                          "code": 404,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                        },
+                        {
+                          "name": "El carrito está cerrado o no hay stock suficiente.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"cantidad\": 3\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "carritos",
+                                ":carritoId",
+                                "items",
+                                ":productoId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "carritoId",
+                                  "value": "c-1"
+                                },
+                                {
+                                  "key": "productoId",
+                                  "value": "4"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Conflict",
+                          "code": 409,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Quita un item del carrito",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "carritos",
+                            ":carritoId",
+                            "items",
+                            ":productoId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "carritoId",
+                              "value": "c-1"
+                            },
+                            {
+                              "key": "productoId",
+                              "value": "4"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "Item quitado. Sin cuerpo.",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [],
+                            "url": {
+                              "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "carritos",
+                                ":carritoId",
+                                "items",
+                                ":productoId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "carritoId",
+                                  "value": "c-1"
+                                },
+                                {
+                                  "key": "productoId",
+                                  "value": "4"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "No Content",
+                          "code": 204,
+                          "_postman_previewlanguage": "text",
+                          "header": [],
+                          "cookie": [],
+                          "body": null
+                        },
+                        {
+                          "name": "No existe el carrito o el producto no está en el carrito. Repetir el DELETE de un item ya quitado devuelve 404 y el carrito no cambia.",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "carritos",
+                                ":carritoId",
+                                "items",
+                                ":productoId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "carritoId",
+                                  "value": "c-1"
+                                },
+                                {
+                                  "key": "productoId",
+                                  "value": "4"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Not Found",
+                          "code": 404,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                        },
+                        {
+                          "name": "El carrito está cerrado.",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/carritos/:carritoId/items/:productoId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "carritos",
+                                ":carritoId",
+                                "items",
+                                ":productoId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "carritoId",
+                                  "value": "c-1"
+                                },
+                                {
+                                  "key": "productoId",
+                                  "value": "4"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Conflict",
+                          "code": 409,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pedidos",
+      "item": [
+        {
+          "name": "{pedidoId}",
+          "item": [
+            {
+              "name": "Obtiene un pedido",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos/:pedidoId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos",
+                    ":pedidoId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "pedidoId",
+                      "value": "p-1"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "El pedido.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/pedidos/:pedidoId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "pedidos",
+                        ":pedidoId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "pedidoId",
+                          "value": "p-1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": \"p-1\",\n  \"carritoId\": \"string\",\n  \"email\": \"string\",\n  \"pais\": \"string\",\n  \"subtotal\": 2470.8776558731083,\n  \"envio\": 3692.963311162678,\n  \"total\": 7566.13038915985,\n  \"estado\": \"confirmado\",\n  \"creado\": \"1955-07-08T15:56:54.335Z\"\n}"
+                },
+                {
+                  "name": "No existe el pedido.",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/pedidos/:pedidoId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "pedidos",
+                        ":pedidoId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "pedidoId",
+                          "value": "p-1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Confirma un pedido a partir de un carrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();\r\n\r\npm.test(\"El pedido se confirma con HTTP 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"La respuesta contiene el ID del pedido\", function () {\r\n    pm.expect(body.id).to.exist;\r\n});\r\n\r\npm.test(\"La respuesta contiene el total del pedido\", function () {\r\n    pm.expect(body.total).to.exist;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "clase6-001",
+                "description": "Clave única elegida por el cliente para poder reintentar sin duplicar el pedido."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carritoId\": \"{{carritoId}}\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos"
+              ]
+            },
+            "description": "Cierra el carrito. Acepta el encabezado `Idempotency-Key`: si llega otra vez la misma clave con el mismo cuerpo, devuelve el mismo pedido con el encabezado `Idempotent-Replayed: true` y no crea otro. Si la clave llega con un cuerpo distinto, responde 422."
+          },
+          "response": [
+            {
+              "name": "Pedido confirmado.",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "description": "Clave única elegida por el cliente para poder reintentar sin duplicar el pedido.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"carritoId\": \"c-1\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\",\n  \"pais\": \"AR\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Vale `true` cuando la respuesta es la repetición de un pedido ya creado con la misma clave.",
+                    "type": "text/plain"
+                  },
+                  "key": "Idempotent-Replayed",
+                  "value": "string"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"p-1\",\n  \"carritoId\": \"string\",\n  \"email\": \"string\",\n  \"pais\": \"string\",\n  \"subtotal\": 2470.8776558731083,\n  \"envio\": 3692.963311162678,\n  \"total\": 7566.13038915985,\n  \"estado\": \"confirmado\",\n  \"creado\": \"1955-07-08T15:56:54.335Z\"\n}"
+            },
+            {
+              "name": "Cuerpo inválido (email, tarjeta, país o carrito vacío).",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "description": "Clave única elegida por el cliente para poder reintentar sin duplicar el pedido.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"carritoId\": \"c-1\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\",\n  \"pais\": \"AR\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+            },
+            {
+              "name": "Pago rechazado por la tarjeta de prueba.",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "description": "Clave única elegida por el cliente para poder reintentar sin duplicar el pedido.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"carritoId\": \"c-1\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\",\n  \"pais\": \"AR\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos"
+                  ]
+                }
+              },
+              "status": "Payment Required",
+              "code": 402,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+            },
+            {
+              "name": "No existe el carrito.",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "description": "Clave única elegida por el cliente para poder reintentar sin duplicar el pedido.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"carritoId\": \"c-1\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\",\n  \"pais\": \"AR\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+            },
+            {
+              "name": "El carrito ya se convirtió en pedido.",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "description": "Clave única elegida por el cliente para poder reintentar sin duplicar el pedido.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"carritoId\": \"c-1\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\",\n  \"pais\": \"AR\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+            },
+            {
+              "name": "La Idempotency-Key ya se usó con otro cuerpo.",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "description": "Clave única elegida por el cliente para poder reintentar sin duplicar el pedido.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"carritoId\": \"c-1\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\",\n  \"pais\": \"AR\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos"
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Lista pedidos con paginado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos?pagina=1&limite=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos"
+              ],
+              "query": [
+                {
+                  "description": "Número de página, desde 1.",
+                  "key": "pagina",
+                  "value": "1"
+                },
+                {
+                  "description": "Cantidad de elementos por página.",
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Página de pedidos.",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos?pagina=1&limite=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos"
+                  ],
+                  "query": [
+                    {
+                      "description": "Número de página, desde 1.",
+                      "key": "pagina",
+                      "value": "1"
+                    },
+                    {
+                      "description": "Cantidad de elementos por página.",
+                      "key": "limite",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"pagina\": 4534,\n  \"limite\": 1331,\n  \"total\": 6418,\n  \"pedidos\": [\n    {\n      \"id\": \"p-1\",\n      \"carritoId\": \"string\",\n      \"email\": \"string\",\n      \"pais\": \"string\",\n      \"subtotal\": 6613.806471130708,\n      \"envio\": 3014.382583767399,\n      \"total\": 6721.49509261704,\n      \"estado\": \"confirmado\",\n      \"creado\": \"1992-12-13T08:07:03.991Z\"\n    },\n    {\n      \"id\": \"p-1\",\n      \"carritoId\": \"string\",\n      \"email\": \"string\",\n      \"pais\": \"string\",\n      \"subtotal\": 9110.179460886358,\n      \"envio\": 9961.838681246929,\n      \"total\": 1657.3739634700657,\n      \"estado\": \"confirmado\",\n      \"creado\": \"2007-02-02T21:37:54.823Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Algún parámetro no es válido.",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pedidos?pagina=1&limite=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pedidos"
+                  ],
+                  "query": [
+                    {
+                      "description": "Número de página, desde 1.",
+                      "key": "pagina",
+                      "value": "1"
+                    },
+                    {
+                      "description": "Cantidad de elementos por página.",
+                      "key": "limite",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codigo\": \"VALIDACION\",\n  \"mensaje\": \"string\",\n  \"detalles\": [\n    \"string\",\n    \"string\"\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "baseUrl1",
+      "value": "https://minimoda-api-test.onrender.com"
+    },
+    {
+      "key": "carritoId",
+      "value": ""
+    }
+  ]
+}
