@@ -1,0 +1,44 @@
+RESULTADOS DE EJECUCION - MINIMODA CLASE 6
+
+Fecha: 30/11/2026
+Herramienta: Postman
+API: http://localhost:4000
+
+CP-01 - Cantidad invalida
+Resultado: FALLIDO
+Esperado: 400
+Obtenido: 201
+Defecto: La API acepta cantidad igual a cero.
+
+CP-02 - Carrito inexistente
+Resultado: APROBADO
+Obtenido: 404
+
+CP-03 - Limite minimo
+Resultado: APROBADO
+Obtenido: 200
+
+CP-04 - Consultar carrito
+Resultado: FALLIDO
+Defecto: precioUnitario se devuelve como texto y no como numero.
+
+CP-05 - Idempotencia
+Resultado: APROBADO EN VERIFICACION MANUAL
+Pedido: p-5
+Carrito: c-6
+Clave: clase6-006
+La segunda solicitud reutilizo el pedido existente.
+
+CP-06 - Producto inexistente
+Resultado: FALLIDO
+Esperado: 404
+Obtenido: 200 con producto null.
+
+CP-07 - Buscar productos
+Resultado: APROBADO
+Obtenido: 200
+
+RESUMEN:
+4 casos aprobados.
+3 casos fallidos.
+3 defectos identificados.

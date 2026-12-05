@@ -1,0 +1,477 @@
+{
+  "info": {
+    "name": "MiniModa - Clase 6 API",
+    "description": "Casos de prueba de la Clase 6 para la API MiniModa.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CP-01 - Cantidad inválida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/carritos/c-1/items",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carritos",
+            "c-1",
+            "items"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// CP-01 — Cantidad inválida",
+              "// Contrato OpenAPI: POST /carritos/{carritoId}/items con cantidad < 1 → 400",
+              "// DEFECTO CONOCIDO: la API acepta cantidad 0 y responde 201 en lugar de 400.",
+              "",
+              "pm.test('[CP-01] DEFECTO — Se esperaba 400 por cantidad=0, se recibió ' + pm.response.code, function () {",
+              "    pm.expect(pm.response.code).to.equal(400,",
+              "        'La API debería rechazar cantidad=0 con 400, pero respondió ' + pm.response.code);",
+              "});",
+              "",
+              "pm.test('[CP-01] Si la API corrige el defecto, el cuerpo debe tener estructura de Error (codigo, mensaje, detalles)', function () {",
+              "    if (pm.response.code === 400) {",
+              "        const body = pm.response.json();",
+              "        pm.expect(body).to.have.property('codigo');",
+              "        pm.expect(body).to.have.property('mensaje');",
+              "        pm.expect(body).to.have.property('detalles').that.is.an('array');",
+              "    } else {",
+              "        // Documenta el defecto activo",
+              "        console.warn('DEFECTO ACTIVO CP-01: cantidad=0 fue aceptada con status ' + pm.response.code);",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CP-02 - Carrito inexistente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/carritos/c-999/items",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carritos",
+            "c-999",
+            "items"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// CP-02 — Carrito inexistente",
+              "// Contrato OpenAPI: POST /carritos/{carritoId}/items con carritoId inexistente → 404",
+              "",
+              "pm.test('[CP-02] Status debe ser 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test('[CP-02] El cuerpo debe tener estructura de Error (codigo, mensaje, detalles)', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property('codigo');",
+              "    pm.expect(body).to.have.property('mensaje');",
+              "    pm.expect(body).to.have.property('detalles').that.is.an('array');",
+              "});",
+              "",
+              "pm.test('[CP-02] Content-Type debe ser application/json', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CP-03 - Límite mínimo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos?limite=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos?limite=1"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// CP-03 — Límite mínimo",
+              "// Contrato OpenAPI: GET /productos?limite=1 → 200 con ListaProductos",
+              "// Schema ListaProductos: { pagina, limite, total, productos: Producto[] }",
+              "// Con limite=1 el array productos debe tener exactamente 1 elemento.",
+              "",
+              "pm.test('[CP-03] Status debe ser 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('[CP-03] El cuerpo debe tener estructura ListaProductos (pagina, limite, total, productos)', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property('pagina').that.is.a('number');",
+              "    pm.expect(body).to.have.property('limite').that.is.a('number');",
+              "    pm.expect(body).to.have.property('total').that.is.a('number');",
+              "    pm.expect(body).to.have.property('productos').that.is.an('array');",
+              "});",
+              "",
+              "pm.test('[CP-03] Con limite=1 se devuelve exactamente 1 producto', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.productos.length).to.equal(1,",
+              "        'Se esperaba 1 producto pero se recibieron ' + body.productos.length);",
+              "});",
+              "",
+              "pm.test('[CP-03] El campo limite de la respuesta refleja el valor solicitado (1)', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.limite).to.equal(1);",
+              "});",
+              "",
+              "pm.test('[CP-03] Cada producto tiene los campos requeridos por el contrato', function () {",
+              "    const body = pm.response.json();",
+              "    body.productos.forEach(function (p) {",
+              "        pm.expect(p).to.have.all.keys('id', 'nombre', 'categoria', 'color', 'precio', 'talla', 'stock');",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CP-04 - Consultar carrito",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/carritos/c-1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carritos",
+            "c-1"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// CP-04 — Consultar carrito",
+              "// Contrato OpenAPI: GET /carritos/{carritoId} → 200 con schema Carrito",
+              "// Schema Carrito: { id, estado: 'abierto'|'cerrado', items: ItemCarrito[], subtotal }",
+              "",
+              "pm.test('[CP-04] Status debe ser 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('[CP-04] El cuerpo debe tener estructura Carrito (id, estado, items, subtotal)', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property('id');",
+              "    pm.expect(body).to.have.property('estado');",
+              "    pm.expect(body).to.have.property('items').that.is.an('array');",
+              "    pm.expect(body).to.have.property('subtotal').that.is.a('number');",
+              "});",
+              "",
+              "pm.test('[CP-04] El ID del carrito en la respuesta debe ser \"c-1\"', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.id).to.equal('c-1');",
+              "});",
+              "",
+              "pm.test('[CP-04] El estado del carrito debe ser \"abierto\" o \"cerrado\"', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.estado).to.be.oneOf(['abierto', 'cerrado']);",
+              "});",
+              "",
+              "pm.test('[CP-04] Cada item del carrito tiene los campos requeridos', function () {",
+              "    const body = pm.response.json();",
+              "    body.items.forEach(function (item) {",
+              "        pm.expect(item).to.have.property('productoId').that.is.a('number');",
+              "        pm.expect(item).to.have.property('nombre').that.is.a('string');",
+              "        pm.expect(item).to.have.property('precioUnitario').that.is.a('number');",
+              "        pm.expect(item).to.have.property('cantidad').that.is.a('number');",
+              "        pm.expect(item).to.have.property('subtotal').that.is.a('number');",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CP-05 - Idempotencia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "clase6-006"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/pedidos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pedidos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"carritoId\": \"c-6\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// CP-05 — Idempotencia",
+              "// Contrato OpenAPI: POST /pedidos con Idempotency-Key → 201 siempre.",
+              "// En la segunda ejecución con la misma clave y mismo cuerpo,",
+              "// la respuesta debe incluir el encabezado Idempotent-Replayed: true.",
+              "// Schema Pedido: { id, carritoId, email, pais, subtotal, envio, total, estado, creado }",
+              "",
+              "pm.test('[CP-05] Status debe ser 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('[CP-05] El cuerpo debe tener estructura Pedido (id, carritoId, email, subtotal, envio, total, estado, creado)', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property('id');",
+              "    pm.expect(body).to.have.property('carritoId').that.equals('c-6');",
+              "    pm.expect(body).to.have.property('email').that.equals('ana@ejemplo.com');",
+              "    pm.expect(body).to.have.property('subtotal').that.is.a('number');",
+              "    pm.expect(body).to.have.property('envio').that.is.a('number');",
+              "    pm.expect(body).to.have.property('total').that.is.a('number');",
+              "    pm.expect(body).to.have.property('estado').that.equals('confirmado');",
+              "    pm.expect(body).to.have.property('creado');",
+              "});",
+              "",
+              "// — Lógica de idempotencia en dos ejecuciones —",
+              "// Primera ejecución : guarda el ID y verifica que Idempotent-Replayed NO esté presente.",
+              "// Segunda ejecución : verifica que el ID sea el mismo Y que Idempotent-Replayed sea \"true\".",
+              "",
+              "if (pm.response.code === 201) {",
+              "    const body = pm.response.json();",
+              "    const idGuardado = pm.collectionVariables.get('cp05_pedidoId');",
+              "",
+              "    if (!idGuardado) {",
+              "        // ── PRIMERA EJECUCIÓN ──",
+              "        pm.collectionVariables.set('cp05_pedidoId', body.id);",
+              "        console.info('CP-05 [1ª ejecución] ID del pedido guardado: ' + body.id);",
+              "",
+              "        pm.test('[CP-05] 1ª ejecución — Idempotent-Replayed NO debe estar presente', function () {",
+              "            pm.expect(pm.response.headers.get('Idempotent-Replayed')).to.be.undefined;",
+              "        });",
+              "",
+              "    } else {",
+              "        // ── SEGUNDA EJECUCIÓN ──",
+              "        pm.test('[CP-05] 2ª ejecución — El ID del pedido debe ser el mismo que el original', function () {",
+              "            pm.expect(body.id).to.equal(idGuardado,",
+              "                'La API creó un pedido nuevo (id=' + body.id + ') en lugar de devolver el original (id=' + idGuardado + ')');",
+              "        });",
+              "",
+              "        pm.test('[CP-05] 2ª ejecución — Idempotent-Replayed debe ser \"true\"', function () {",
+              "            const replayed = pm.response.headers.get('Idempotent-Replayed');",
+              "            pm.expect(replayed).to.not.be.null('El encabezado Idempotent-Replayed no está presente en la segunda ejecución');",
+              "            pm.expect(replayed).to.equal('true',",
+              "                'El encabezado Idempotent-Replayed existe pero su valor es \"' + replayed + '\" en lugar de \"true\"');",
+              "        });",
+              "",
+              "        // Limpia la variable para permitir nuevas rondas de prueba",
+              "        pm.collectionVariables.unset('cp05_pedidoId');",
+              "        console.info('CP-05 [2ª ejecución] Verificación de idempotencia completada. Variable cp05_pedidoId limpiada.');",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CP-06 - Formato de error",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "999999"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// CP-06 — Formato de error",
+              "// Contrato OpenAPI: GET /productos/{productoId} con ID inexistente → 404 con schema Error",
+              "// DEFECTO CONOCIDO: la API responde 200 con { \"producto\": null } en lugar de 404.",
+              "",
+              "pm.test('[CP-06] DEFECTO — Se esperaba 404 para producto inexistente, se recibió ' + pm.response.code, function () {",
+              "    pm.expect(pm.response.code).to.equal(404,",
+              "        'La API debería responder 404 para un producto inexistente, pero respondió ' + pm.response.code);",
+              "});",
+              "",
+              "pm.test('[CP-06] DEFECTO — La respuesta no debe contener { producto: null }', function () {",
+              "    const body = pm.response.json();",
+              "    const tieneProductoNull = body.hasOwnProperty('producto') && body.producto === null;",
+              "    pm.expect(tieneProductoNull).to.be.false(",
+              "        'La API devolvió { \"producto\": null } en lugar de un 404 con estructura de Error');",
+              "    if (tieneProductoNull) {",
+              "        console.warn('DEFECTO ACTIVO CP-06: GET /productos/999999 devolvió 200 con producto=null');",
+              "    }",
+              "});",
+              "",
+              "pm.test('[CP-06] Si la API corrige el defecto, el cuerpo debe tener estructura de Error (codigo, mensaje, detalles)', function () {",
+              "    if (pm.response.code === 404) {",
+              "        const body = pm.response.json();",
+              "        pm.expect(body).to.have.property('codigo');",
+              "        pm.expect(body).to.have.property('mensaje');",
+              "        pm.expect(body).to.have.property('detalles').that.is.an('array');",
+              "    } else {",
+              "        console.warn('DEFECTO ACTIVO CP-06: status ' + pm.response.code + ' — verificación de estructura de Error omitida.');",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CP-07 - Buscar productos - remera",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos/buscar?q=remera",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "buscar?q=remera"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// CP-07 — Buscar productos - remera",
+              "// Contrato OpenAPI: GET /productos/buscar?q=remera → 200 con ResultadoBusqueda",
+              "// Schema ResultadoBusqueda: { q, total, productos: Producto[] }",
+              "",
+              "pm.test('[CP-07] Status debe ser 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('[CP-07] El campo \"productos\" debe ser un arreglo', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property('productos').that.is.an('array');",
+              "});",
+              "",
+              "pm.test('[CP-07] El cuerpo debe tener estructura ResultadoBusqueda (q, total, productos)', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property('q');",
+              "    pm.expect(body).to.have.property('total').that.is.a('number');",
+              "    pm.expect(body).to.have.property('productos').that.is.an('array');",
+              "});",
+              "",
+              "pm.test('[CP-07] El campo \"total\" debe coincidir con la cantidad de productos devueltos', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.total).to.equal(body.productos.length,",
+              "        'total=' + body.total + ' no coincide con productos.length=' + body.productos.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    }
+  ]
+}
